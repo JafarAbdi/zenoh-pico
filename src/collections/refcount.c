@@ -234,6 +234,7 @@ size_t _z_rc_strong_count(void* cnt) { return ((_z_inner_rc_t*)cnt)->_strong_cnt
 
 typedef struct {
     _ZP_RC_CNT_TYPE _strong_cnt;
+    uint32_t _padding;  // Ensure 8-byte alignment for following data
 } _z_inner_simple_rc_t;
 
 #define RC_CNT_SIZE sizeof(_z_inner_simple_rc_t)
