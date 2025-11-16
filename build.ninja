@@ -1,0 +1,177 @@
+# build.ninja for zenoh-pico
+
+cc = /opt/fil/bin/filcc
+cflags = -c -fPIC -O3 -DNDEBUG -std=gnu11 -I include -DZENOH_LINUX -g
+output_dir = obj
+
+# Rule for compiling C files
+rule compile
+  command = $cc $cflags $in -o $out
+  description = Compiling $in
+
+# Rule for creating shared library
+rule link
+  command = $cc -shared -o $out $in
+  description = Creating shared library $out
+
+# Rule for creating static library
+rule archive
+  command = ar rcs $out $in
+  description = Creating static library $out
+
+rule compile_example
+  command = $cc $in -o $out -L . -lzenoh-pico -I include -DZENOH_LINUX
+  description = Compiling example $in
+
+# src/api
+build $output_dir/src_api_advanced_publisher.o: compile src/api/advanced_publisher.c
+build $output_dir/src_api_advanced_subscriber.o: compile src/api/advanced_subscriber.c
+build $output_dir/src_api_api.o: compile src/api/api.c
+build $output_dir/src_api_encoding.o: compile src/api/encoding.c
+build $output_dir/src_api_liveliness.o: compile src/api/liveliness.c
+build $output_dir/src_api_serialization.o: compile src/api/serialization.c
+
+# src/collections
+build $output_dir/src_collections_advanced_cache.o: compile src/collections/advanced_cache.c
+build $output_dir/src_collections_arc_slice.o: compile src/collections/arc_slice.c
+build $output_dir/src_collections_bytes.o: compile src/collections/bytes.c
+build $output_dir/src_collections_fifo.o: compile src/collections/fifo.c
+build $output_dir/src_collections_fifo_mt.o: compile src/collections/fifo_mt.c
+build $output_dir/src_collections_hashmap.o: compile src/collections/hashmap.c
+build $output_dir/src_collections_lifo.o: compile src/collections/lifo.c
+build $output_dir/src_collections_list.o: compile src/collections/list.c
+build $output_dir/src_collections_lru_cache.o: compile src/collections/lru_cache.c
+build $output_dir/src_collections_refcount.o: compile src/collections/refcount.c
+build $output_dir/src_collections_ring.o: compile src/collections/ring.c
+build $output_dir/src_collections_ring_mt.o: compile src/collections/ring_mt.c
+build $output_dir/src_collections_seqnumber.o: compile src/collections/seqnumber.c
+build $output_dir/src_collections_slice.o: compile src/collections/slice.c
+build $output_dir/src_collections_sortedmap.o: compile src/collections/sortedmap.c
+build $output_dir/src_collections_string.o: compile src/collections/string.c
+build $output_dir/src_collections_sync_group.o: compile src/collections/sync_group.c
+build $output_dir/src_collections_vec.o: compile src/collections/vec.c
+
+# src/link
+build $output_dir/src_link_config_bt.o: compile src/link/config/bt.c
+build $output_dir/src_link_config_serial.o: compile src/link/config/serial.c
+build $output_dir/src_link_config_tcp.o: compile src/link/config/tcp.c
+build $output_dir/src_link_config_tls.o: compile src/link/config/tls.c
+build $output_dir/src_link_config_udp.o: compile src/link/config/udp.c
+build $output_dir/src_link_config_ws.o: compile src/link/config/ws.c
+build $output_dir/src_link_endpoint.o: compile src/link/endpoint.c
+build $output_dir/src_link_link.o: compile src/link/link.c
+build $output_dir/src_link_multicast_bt.o: compile src/link/multicast/bt.c
+build $output_dir/src_link_multicast_udp.o: compile src/link/multicast/udp.c
+build $output_dir/src_link_unicast_serial.o: compile src/link/unicast/serial.c
+build $output_dir/src_link_unicast_tcp.o: compile src/link/unicast/tcp.c
+build $output_dir/src_link_unicast_tls.o: compile src/link/unicast/tls.c
+build $output_dir/src_link_unicast_udp.o: compile src/link/unicast/udp.c
+build $output_dir/src_link_unicast_ws.o: compile src/link/unicast/ws.c
+
+# src/net
+build $output_dir/src_net_config.o: compile src/net/config.c
+build $output_dir/src_net_encoding.o: compile src/net/encoding.c
+build $output_dir/src_net_filtering.o: compile src/net/filtering.c
+build $output_dir/src_net_liveliness.o: compile src/net/liveliness.c
+build $output_dir/src_net_logger.o: compile src/net/logger.c
+build $output_dir/src_net_matching.o: compile src/net/matching.c
+build $output_dir/src_net_memory.o: compile src/net/memory.c
+build $output_dir/src_net_primitives.o: compile src/net/primitives.c
+build $output_dir/src_net_query.o: compile src/net/query.c
+build $output_dir/src_net_reply.o: compile src/net/reply.c
+build $output_dir/src_net_sample.o: compile src/net/sample.c
+build $output_dir/src_net_session.o: compile src/net/session.c
+build $output_dir/src_net_subscribe.o: compile src/net/subscribe.c
+
+# src/protocol
+build $output_dir/src_protocol_codec.o: compile src/protocol/codec.c
+build $output_dir/src_protocol_codec_core.o: compile src/protocol/codec/core.c
+build $output_dir/src_protocol_codec_declarations.o: compile src/protocol/codec/declarations.c
+build $output_dir/src_protocol_codec_ext.o: compile src/protocol/codec/ext.c
+build $output_dir/src_protocol_codec_interest.o: compile src/protocol/codec/interest.c
+build $output_dir/src_protocol_codec_message.o: compile src/protocol/codec/message.c
+build $output_dir/src_protocol_codec_network.o: compile src/protocol/codec/network.c
+build $output_dir/src_protocol_codec_serial.o: compile src/protocol/codec/serial.c
+build $output_dir/src_protocol_codec_transport.o: compile src/protocol/codec/transport.c
+build $output_dir/src_protocol_config.o: compile src/protocol/config.c
+build $output_dir/src_protocol_core.o: compile src/protocol/core.c
+build $output_dir/src_protocol_definitions_declarations.o: compile src/protocol/definitions/declarations.c
+build $output_dir/src_protocol_definitions_interest.o: compile src/protocol/definitions/interest.c
+build $output_dir/src_protocol_definitions_message.o: compile src/protocol/definitions/message.c
+build $output_dir/src_protocol_definitions_network.o: compile src/protocol/definitions/network.c
+build $output_dir/src_protocol_definitions_transport.o: compile src/protocol/definitions/transport.c
+build $output_dir/src_protocol_ext.o: compile src/protocol/ext.c
+build $output_dir/src_protocol_iobuf.o: compile src/protocol/iobuf.c
+build $output_dir/src_protocol_keyexpr.o: compile src/protocol/keyexpr.c
+
+# src/session
+build $output_dir/src_session_cancellation.o: compile src/session/cancellation.c
+build $output_dir/src_session_interest.o: compile src/session/interest.c
+build $output_dir/src_session_liveliness.o: compile src/session/liveliness.c
+build $output_dir/src_session_push.o: compile src/session/push.c
+build $output_dir/src_session_queryable.o: compile src/session/queryable.c
+build $output_dir/src_session_query.o: compile src/session/query.c
+build $output_dir/src_session_reply.o: compile src/session/reply.c
+build $output_dir/src_session_resource.o: compile src/session/resource.c
+build $output_dir/src_session_rx.o: compile src/session/rx.c
+build $output_dir/src_session_scout.o: compile src/session/scout.c
+build $output_dir/src_session_subscription.o: compile src/session/subscription.c
+build $output_dir/src_session_utils.o: compile src/session/utils.c
+
+# src/transport
+build $output_dir/src_transport_common_lease.o: compile src/transport/common/lease.c
+build $output_dir/src_transport_common_read.o: compile src/transport/common/read.c
+build $output_dir/src_transport_common_rx.o: compile src/transport/common/rx.c
+build $output_dir/src_transport_common_transport.o: compile src/transport/common/transport.c
+build $output_dir/src_transport_common_tx.o: compile src/transport/common/tx.c
+build $output_dir/src_transport_manager.o: compile src/transport/manager.c
+build $output_dir/src_transport_multicast.o: compile src/transport/multicast.c
+build $output_dir/src_transport_multicast_lease.o: compile src/transport/multicast/lease.c
+build $output_dir/src_transport_multicast_read.o: compile src/transport/multicast/read.c
+build $output_dir/src_transport_multicast_rx.o: compile src/transport/multicast/rx.c
+build $output_dir/src_transport_multicast_transport.o: compile src/transport/multicast/transport.c
+build $output_dir/src_transport_peer.o: compile src/transport/peer.c
+build $output_dir/src_transport_raweth_link.o: compile src/transport/raweth/link.c
+build $output_dir/src_transport_raweth_read.o: compile src/transport/raweth/read.c
+build $output_dir/src_transport_raweth_rx.o: compile src/transport/raweth/rx.c
+build $output_dir/src_transport_raweth_tx.o: compile src/transport/raweth/tx.c
+build $output_dir/src_transport_transport.o: compile src/transport/transport.c
+build $output_dir/src_transport_unicast_accept.o: compile src/transport/unicast/accept.c
+build $output_dir/src_transport_unicast.o: compile src/transport/unicast.c
+build $output_dir/src_transport_unicast_lease.o: compile src/transport/unicast/lease.c
+build $output_dir/src_transport_unicast_read.o: compile src/transport/unicast/read.c
+build $output_dir/src_transport_unicast_rx.o: compile src/transport/unicast/rx.c
+build $output_dir/src_transport_unicast_transport.o: compile src/transport/unicast/transport.c
+build $output_dir/src_transport_utils.o: compile src/transport/utils.c
+
+# src/utils
+build $output_dir/src_utils_checksum.o: compile src/utils/checksum.c
+build $output_dir/src_utils_encoding.o: compile src/utils/encoding.c
+build $output_dir/src_utils_pointers.o: compile src/utils/pointers.c
+build $output_dir/src_utils_query_params.o: compile src/utils/query_params.c
+build $output_dir/src_utils_scheduler.o: compile src/utils/scheduler.c
+build $output_dir/src_utils_string.o: compile src/utils/string.c
+build $output_dir/src_utils_time_range.o: compile src/utils/time_range.c
+build $output_dir/src_utils_uuid.o: compile src/utils/uuid.c
+
+# src/system/common
+build $output_dir/src_system_common_platform.o: compile src/system/common/platform.c
+build $output_dir/src_system_common_serial.o: compile src/system/common/serial.c
+
+# src/system/unix
+build $output_dir/src_system_unix_link_raweth.o: compile src/system/unix/link/raweth.c
+build $output_dir/src_system_unix_network.o: compile src/system/unix/network.c
+build $output_dir/src_system_unix_system.o: compile src/system/unix/system.c
+build $output_dir/src_system_unix_tls.o: compile src/system/unix/tls.c
+
+# Build shared library
+build libzenoh-pico.so: link $output_dir/src_api_advanced_publisher.o $output_dir/src_api_advanced_subscriber.o $output_dir/src_api_api.o $output_dir/src_api_encoding.o $output_dir/src_api_liveliness.o $output_dir/src_api_serialization.o $output_dir/src_collections_advanced_cache.o $output_dir/src_collections_arc_slice.o $output_dir/src_collections_bytes.o $output_dir/src_collections_fifo.o $output_dir/src_collections_fifo_mt.o $output_dir/src_collections_hashmap.o $output_dir/src_collections_lifo.o $output_dir/src_collections_list.o $output_dir/src_collections_lru_cache.o $output_dir/src_collections_refcount.o $output_dir/src_collections_ring.o $output_dir/src_collections_ring_mt.o $output_dir/src_collections_seqnumber.o $output_dir/src_collections_slice.o $output_dir/src_collections_sortedmap.o $output_dir/src_collections_string.o $output_dir/src_collections_sync_group.o $output_dir/src_collections_vec.o $output_dir/src_link_config_bt.o $output_dir/src_link_config_serial.o $output_dir/src_link_config_tcp.o $output_dir/src_link_config_tls.o $output_dir/src_link_config_udp.o $output_dir/src_link_config_ws.o $output_dir/src_link_endpoint.o $output_dir/src_link_link.o $output_dir/src_link_multicast_bt.o $output_dir/src_link_multicast_udp.o $output_dir/src_link_unicast_serial.o $output_dir/src_link_unicast_tcp.o $output_dir/src_link_unicast_tls.o $output_dir/src_link_unicast_udp.o $output_dir/src_link_unicast_ws.o $output_dir/src_net_config.o $output_dir/src_net_encoding.o $output_dir/src_net_filtering.o $output_dir/src_net_liveliness.o $output_dir/src_net_logger.o $output_dir/src_net_matching.o $output_dir/src_net_memory.o $output_dir/src_net_primitives.o $output_dir/src_net_query.o $output_dir/src_net_reply.o $output_dir/src_net_sample.o $output_dir/src_net_session.o $output_dir/src_net_subscribe.o $output_dir/src_protocol_codec.o $output_dir/src_protocol_codec_core.o $output_dir/src_protocol_codec_declarations.o $output_dir/src_protocol_codec_ext.o $output_dir/src_protocol_codec_interest.o $output_dir/src_protocol_codec_message.o $output_dir/src_protocol_codec_network.o $output_dir/src_protocol_codec_serial.o $output_dir/src_protocol_codec_transport.o $output_dir/src_protocol_config.o $output_dir/src_protocol_core.o $output_dir/src_protocol_definitions_declarations.o $output_dir/src_protocol_definitions_interest.o $output_dir/src_protocol_definitions_message.o $output_dir/src_protocol_definitions_network.o $output_dir/src_protocol_definitions_transport.o $output_dir/src_protocol_ext.o $output_dir/src_protocol_iobuf.o $output_dir/src_protocol_keyexpr.o $output_dir/src_session_cancellation.o $output_dir/src_session_interest.o $output_dir/src_session_liveliness.o $output_dir/src_session_push.o $output_dir/src_session_queryable.o $output_dir/src_session_query.o $output_dir/src_session_reply.o $output_dir/src_session_resource.o $output_dir/src_session_rx.o $output_dir/src_session_scout.o $output_dir/src_session_subscription.o $output_dir/src_session_utils.o $output_dir/src_transport_common_lease.o $output_dir/src_transport_common_read.o $output_dir/src_transport_common_rx.o $output_dir/src_transport_common_transport.o $output_dir/src_transport_common_tx.o $output_dir/src_transport_manager.o $output_dir/src_transport_multicast.o $output_dir/src_transport_multicast_lease.o $output_dir/src_transport_multicast_read.o $output_dir/src_transport_multicast_rx.o $output_dir/src_transport_multicast_transport.o $output_dir/src_transport_peer.o $output_dir/src_transport_raweth_link.o $output_dir/src_transport_raweth_read.o $output_dir/src_transport_raweth_rx.o $output_dir/src_transport_raweth_tx.o $output_dir/src_transport_transport.o $output_dir/src_transport_unicast_accept.o $output_dir/src_transport_unicast.o $output_dir/src_transport_unicast_lease.o $output_dir/src_transport_unicast_read.o $output_dir/src_transport_unicast_rx.o $output_dir/src_transport_unicast_transport.o $output_dir/src_transport_utils.o $output_dir/src_utils_checksum.o $output_dir/src_utils_encoding.o $output_dir/src_utils_pointers.o $output_dir/src_utils_query_params.o $output_dir/src_utils_scheduler.o $output_dir/src_utils_string.o $output_dir/src_utils_time_range.o $output_dir/src_utils_uuid.o $output_dir/src_system_common_platform.o $output_dir/src_system_common_serial.o $output_dir/src_system_unix_link_raweth.o $output_dir/src_system_unix_network.o $output_dir/src_system_unix_system.o $output_dir/src_system_unix_tls.o $output_dir/src_system_unix_link_raweth.o
+
+# Build static library
+build libzenoh-pico.a: archive $output_dir/src_api_advanced_publisher.o $output_dir/src_api_advanced_subscriber.o $output_dir/src_api_api.o $output_dir/src_api_encoding.o $output_dir/src_api_liveliness.o $output_dir/src_api_serialization.o $output_dir/src_collections_advanced_cache.o $output_dir/src_collections_arc_slice.o $output_dir/src_collections_bytes.o $output_dir/src_collections_fifo.o $output_dir/src_collections_fifo_mt.o $output_dir/src_collections_hashmap.o $output_dir/src_collections_lifo.o $output_dir/src_collections_list.o $output_dir/src_collections_lru_cache.o $output_dir/src_collections_refcount.o $output_dir/src_collections_ring.o $output_dir/src_collections_ring_mt.o $output_dir/src_collections_seqnumber.o $output_dir/src_collections_slice.o $output_dir/src_collections_sortedmap.o $output_dir/src_collections_string.o $output_dir/src_collections_sync_group.o $output_dir/src_collections_vec.o $output_dir/src_link_config_bt.o $output_dir/src_link_config_serial.o $output_dir/src_link_config_tcp.o $output_dir/src_link_config_tls.o $output_dir/src_link_config_udp.o $output_dir/src_link_config_ws.o $output_dir/src_link_endpoint.o $output_dir/src_link_link.o $output_dir/src_link_multicast_bt.o $output_dir/src_link_multicast_udp.o $output_dir/src_link_unicast_serial.o $output_dir/src_link_unicast_tcp.o $output_dir/src_link_unicast_tls.o $output_dir/src_link_unicast_udp.o $output_dir/src_link_unicast_ws.o $output_dir/src_net_config.o $output_dir/src_net_encoding.o $output_dir/src_net_filtering.o $output_dir/src_net_liveliness.o $output_dir/src_net_logger.o $output_dir/src_net_matching.o $output_dir/src_net_memory.o $output_dir/src_net_primitives.o $output_dir/src_net_query.o $output_dir/src_net_reply.o $output_dir/src_net_sample.o $output_dir/src_net_session.o $output_dir/src_net_subscribe.o $output_dir/src_protocol_codec.o $output_dir/src_protocol_codec_core.o $output_dir/src_protocol_codec_declarations.o $output_dir/src_protocol_codec_ext.o $output_dir/src_protocol_codec_interest.o $output_dir/src_protocol_codec_message.o $output_dir/src_protocol_codec_network.o $output_dir/src_protocol_codec_serial.o $output_dir/src_protocol_codec_transport.o $output_dir/src_protocol_config.o $output_dir/src_protocol_core.o $output_dir/src_protocol_definitions_declarations.o $output_dir/src_protocol_definitions_interest.o $output_dir/src_protocol_definitions_message.o $output_dir/src_protocol_definitions_network.o $output_dir/src_protocol_definitions_transport.o $output_dir/src_protocol_ext.o $output_dir/src_protocol_iobuf.o $output_dir/src_protocol_keyexpr.o $output_dir/src_session_cancellation.o $output_dir/src_session_interest.o $output_dir/src_session_liveliness.o $output_dir/src_session_push.o $output_dir/src_session_queryable.o $output_dir/src_session_query.o $output_dir/src_session_reply.o $output_dir/src_session_resource.o $output_dir/src_session_rx.o $output_dir/src_session_scout.o $output_dir/src_session_subscription.o $output_dir/src_session_utils.o $output_dir/src_transport_common_lease.o $output_dir/src_transport_common_read.o $output_dir/src_transport_common_rx.o $output_dir/src_transport_common_transport.o $output_dir/src_transport_common_tx.o $output_dir/src_transport_manager.o $output_dir/src_transport_multicast.o $output_dir/src_transport_multicast_lease.o $output_dir/src_transport_multicast_read.o $output_dir/src_transport_multicast_rx.o $output_dir/src_transport_multicast_transport.o $output_dir/src_transport_peer.o $output_dir/src_transport_raweth_link.o $output_dir/src_transport_raweth_read.o $output_dir/src_transport_raweth_rx.o $output_dir/src_transport_raweth_tx.o $output_dir/src_transport_transport.o $output_dir/src_transport_unicast_accept.o $output_dir/src_transport_unicast.o $output_dir/src_transport_unicast_lease.o $output_dir/src_transport_unicast_read.o $output_dir/src_transport_unicast_rx.o $output_dir/src_transport_unicast_transport.o $output_dir/src_transport_utils.o $output_dir/src_utils_checksum.o $output_dir/src_utils_encoding.o $output_dir/src_utils_pointers.o $output_dir/src_utils_query_params.o $output_dir/src_utils_scheduler.o $output_dir/src_utils_string.o $output_dir/src_utils_time_range.o $output_dir/src_utils_uuid.o $output_dir/src_system_common_platform.o $output_dir/src_system_common_serial.o $output_dir/src_system_unix_link_raweth.o $output_dir/src_system_unix_network.o $output_dir/src_system_unix_system.o $output_dir/src_system_unix_tls.o $output_dir/src_system_unix_link_raweth.o
+
+# Build example
+build z_pub: compile_example examples/unix/c11/z_pub.c || libzenoh-pico.a
+
+# Default target
+default libzenoh-pico.so
